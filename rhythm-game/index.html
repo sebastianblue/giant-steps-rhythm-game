@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giant Steps - Rhythm Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="title-screen" class="screen active">
+            <h1>GIANT STEPS</h1>
+            <h2>The Performance</h2>
+            <div class="story-text">
+                <p>You're standing at Tall's. The door is open.</p>
+                <p>Everyone is looking at you. Your heart is pounding.</p>
+                <p>The band starts playing Giant Steps.</p>
+                <p>It's time to perform.</p>
+            </div>
+            <div class="controls-info">
+                <h3>CONTROLS</h3>
+                <p><strong>D, F, J, K</strong> - Play the notes</p>
+                <p><strong>SPACEBAR (Hold)</strong> - Breathe to calm anxiety</p>
+                <p><strong>Timing matters.</strong> Hit the notes when they reach the bottom line.</p>
+                <p><strong>Watch your anxiety.</strong> Missing notes increases it.</p>
+            </div>
+            <button id="start-button" class="game-button">ENTER THE CLUB</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div id="hud">
+                <div class="hud-left">
+                    <div class="score-display">
+                        <span class="label">SCORE</span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="combo-display">
+                        <span class="label">COMBO</span>
+                        <span id="combo">0</span>
+                    </div>
+                </div>
+                <div class="hud-center">
+                    <div id="judgment"></div>
+                </div>
+                <div class="hud-right">
+                    <div class="anxiety-display">
+                        <span class="label">ANXIETY</span>
+                        <div id="anxiety-bar-container">
+                            <div id="anxiety-bar"></div>
+                        </div>
+                        <div id="heartbeat-indicator">♥</div>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="game-canvas"></canvas>
+
+            <div id="breathing-overlay" class="hidden">
+                <p class="breathing-text">Breathe...</p>
+                <p class="breathing-subtext">Hold SPACE to calm down</p>
+            </div>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <h1 id="end-title">PERFORMANCE COMPLETE</h1>
+            <div class="results">
+                <div class="result-item">
+                    <span class="result-label">Final Score:</span>
+                    <span id="final-score" class="result-value">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Max Combo:</span>
+                    <span id="max-combo" class="result-value">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Perfect:</span>
+                    <span id="perfect-count" class="result-value">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Good:</span>
+                    <span id="good-count" class="result-value">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Missed:</span>
+                    <span id="miss-count" class="result-value">0</span>
+                </div>
+            </div>
+            <div id="ending-message"></div>
+            <button id="replay-button" class="game-button">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
