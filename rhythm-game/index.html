@@ -19,10 +19,35 @@
             </div>
             <div class="controls-info">
                 <h3>CONTROLS</h3>
-                <p><strong>D, F, J, K</strong> - Play the notes</p>
-                <p><strong>SPACEBAR (Hold)</strong> - Breathe to calm anxiety</p>
+                <div class="key-legend">
+                    <div class="key-item">
+                        <span class="key-box key-d">D</span>
+                        <span class="key-label">Pink</span>
+                    </div>
+                    <div class="key-item">
+                        <span class="key-box key-f">F</span>
+                        <span class="key-label">Cyan</span>
+                    </div>
+                    <div class="key-item">
+                        <span class="key-box key-j">J</span>
+                        <span class="key-label">Yellow</span>
+                    </div>
+                    <div class="key-item">
+                        <span class="key-box key-k">K</span>
+                        <span class="key-label">Purple</span>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem;"><strong>SPACEBAR (Hold)</strong> - Breathe to calm anxiety</p>
                 <p><strong>Timing matters.</strong> Hit the notes when they reach the bottom line.</p>
                 <p><strong>Watch your anxiety.</strong> Missing notes increases it.</p>
+            </div>
+            <div class="difficulty-select">
+                <h3>DIFFICULTY</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn" data-difficulty="easy">EASY</button>
+                    <button class="difficulty-btn selected" data-difficulty="normal">NORMAL</button>
+                    <button class="difficulty-btn" data-difficulty="hard">HARD</button>
+                </div>
             </div>
             <button id="start-button" class="game-button">ENTER THE CLUB</button>
         </div>

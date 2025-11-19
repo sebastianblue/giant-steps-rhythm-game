@@ -13,6 +13,9 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
 }
 
 #game-container {
@@ -47,14 +50,25 @@ body {
     font-size: 4rem;
     letter-spacing: 0.5rem;
     margin-bottom: 1rem;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    text-shadow:
+        4px 4px 0 #FF6B9D,
+        8px 8px 0 #4ECDC4,
+        12px 12px 0 #FFE66D,
+        0 0 40px rgba(255, 255, 255, 0.3);
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
 }
 
 #title-screen h2 {
     font-size: 1.5rem;
-    color: #888;
+    color: #A78BFA;
     margin-bottom: 3rem;
     letter-spacing: 0.3rem;
+    text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
 }
 
 .story-text {
@@ -92,6 +106,134 @@ body {
     color: #fff;
 }
 
+.key-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+}
+
+.key-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.key-box {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 3px solid #000;
+    box-shadow: 0 4px 0 #000, inset 0 0 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.key-box::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 16px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.key-d {
+    background: #FF6B9D;
+    color: #000;
+    box-shadow: 0 4px 0 #CC0045, inset 0 0 20px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 107, 157, 0.5);
+}
+
+.key-f {
+    background: #4ECDC4;
+    color: #000;
+    box-shadow: 0 4px 0 #008B85, inset 0 0 20px rgba(0, 0, 0, 0.2), 0 0 20px rgba(78, 205, 196, 0.5);
+}
+
+.key-j {
+    background: #FFE66D;
+    color: #000;
+    box-shadow: 0 4px 0 #BBA000, inset 0 0 20px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 230, 109, 0.5);
+}
+
+.key-k {
+    background: #A78BFA;
+    color: #000;
+    box-shadow: 0 4px 0 #6D28D9, inset 0 0 20px rgba(0, 0, 0, 0.2), 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+.key-label {
+    font-size: 0.9rem;
+    color: #aaa;
+    font-weight: bold;
+}
+
+.difficulty-select {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 2rem;
+    border: 1px solid #333;
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+
+.difficulty-select h3 {
+    margin-bottom: 1rem;
+    color: #fff;
+    letter-spacing: 0.2rem;
+    text-align: center;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.difficulty-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #888;
+    border: 2px solid #444;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 0 #111;
+}
+
+.difficulty-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #666;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #111;
+}
+
+.difficulty-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #111;
+}
+
+.difficulty-btn.selected {
+    background: #4ECDC4;
+    color: #000;
+    border-color: #00B4A6;
+    box-shadow: 0 4px 0 #008B85, 0 0 20px rgba(78, 205, 196, 0.5);
+}
+
+.difficulty-btn.selected:hover {
+    background: #5FD7CF;
+    box-shadow: 0 6px 0 #008B85, 0 0 25px rgba(78, 205, 196, 0.6);
+}
+
 .game-button {
     background: #fff;
     color: #000;
@@ -103,12 +245,20 @@ body {
     cursor: pointer;
     letter-spacing: 0.2rem;
     transition: all 0.3s ease;
+    box-shadow: 0 6px 0 #999, 0 0 20px rgba(255, 255, 255, 0.3);
+    position: relative;
 }
 
 .game-button:hover {
-    background: #ff4444;
-    color: #fff;
-    transform: scale(1.05);
+    background: #FFE66D;
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #BBA000, 0 0 30px rgba(255, 230, 109, 0.6);
+}
+
+.game-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #999;
 }
 
 /* Game Screen */
@@ -155,10 +305,31 @@ body {
     letter-spacing: 0.1rem;
 }
 
-#score, #combo {
+#score {
     font-size: 1.8rem;
     font-weight: bold;
-    color: #fff;
+    color: #FFE66D;
+    text-shadow: 0 0 10px rgba(255, 230, 109, 0.5);
+}
+
+#combo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #4ECDC4;
+    text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+    transition: all 0.2s ease;
+}
+
+#combo.combo-high {
+    font-size: 2.2rem;
+    color: #FF6B9D;
+    text-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+    animation: comboGlow 0.5s ease infinite;
+}
+
+@keyframes comboGlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
 }
 
 #judgment {
@@ -226,6 +397,9 @@ body {
     height: 100%;
     display: block;
     background: #0a0a0a;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
 }
 
 #breathing-overlay {
@@ -234,12 +408,13 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: radial-gradient(circle, rgba(78, 205, 196, 0.2) 0%, rgba(0, 0, 0, 0.9) 70%);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     z-index: 100;
+    backdrop-filter: blur(10px);
 }
 
 #breathing-overlay.hidden {
@@ -247,19 +422,23 @@ body {
 }
 
 .breathing-text {
-    font-size: 3rem;
+    font-size: 4rem;
     margin-bottom: 1rem;
     animation: breathe 3s ease-in-out infinite;
+    color: #4ECDC4;
+    text-shadow: 0 0 30px rgba(78, 205, 196, 0.8),
+                 0 0 60px rgba(78, 205, 196, 0.5);
 }
 
 .breathing-subtext {
-    font-size: 1rem;
-    color: #888;
+    font-size: 1.2rem;
+    color: #7FE0D9;
+    text-shadow: 0 0 10px rgba(127, 224, 217, 0.5);
 }
 
 @keyframes breathe {
-    0%, 100% { opacity: 0.5; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.1); }
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
 }
 
 /* End Screen */
@@ -272,6 +451,11 @@ body {
     font-size: 3rem;
     letter-spacing: 0.5rem;
     margin-bottom: 2rem;
+    text-shadow:
+        2px 2px 0 #FF6B9D,
+        4px 4px 0 #4ECDC4,
+        6px 6px 0 #FFE66D,
+        0 0 30px rgba(167, 139, 250, 0.4);
 }
 
 .results {
